@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Monitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 32px 24px;
+        }
+ 
+        .container { max-width: 860px; margin: 0 auto; }
+ 
+        /* HEADER */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+ 
+        .title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+ 
+        .title-icon {
+            width: 40px; height: 40px;
+            background: #0f172a;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+ 
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+ 
+        h1 span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1px;
+            margin-top: 1px;
+        }
+ 
+        .online {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #16a34a;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 999px;
+            padding: 6px 14px;
+        }
+ 
+        .dot {
+            width: 7px; height: 7px;
+            background: #16a34a;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+ 
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+ 
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+ 
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+        }
+ 
+        .card-label {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+ 
+        .card-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0f172a;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+ 
+        .card-sub {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+ 
+        /* TABLE */
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+ 
+        .table-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+        }
+ 
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            background: #0f172a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+ 
+        .btn:hover { background: #1e293b; }
+ 
+        .table-wrap {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+ 
+        table { width: 100%; border-collapse: collapse; }
+ 
+        th {
+            padding: 12px 18px;
+            text-align: left;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+ 
+        td {
+            padding: 13px 18px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+        }
+ 
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+ 
+        .mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0f172a; }
+ 
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+ 
+        .badge-escuro   { background: #f1f5f9; color: #64748b; }
+        .badge-moderado { background: #eff6ff; color: #3b82f6; }
+        .badge-claro    { background: #fefce8; color: #ca8a04; }
+ 
+        .bar-bg {
+            background: #f1f5f9;
+            border-radius: 999px;
+            height: 6px;
+            width: 120px;
+            overflow: hidden;
+        }
+ 
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: #0f172a;
+            transition: width 0.4s ease;
+        }
+ 
+        .empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #94a3b8;
+            font-size: 0.82rem;
+        }
+ 
+        .empty-icon { font-size: 2.2rem; margin-bottom: 10px; opacity: 0.5; }
+ 
+        .footer {
+            text-align: right;
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #cbd5e1;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+ 
+    <header>
+        <div class="title">
+            <div class="title-icon">💡</div>
+            <h1>
+                IoT Monitor
+                <span>SENSOR DE LUMINOSIDADE</span>
+            </h1>
+        </div>
+        <div class="online"><div class="dot"></div> ONLINE</div>
+    </header>
+ 
+    <div class="cards">
+        <div class="card">
+            <div class="card-label">Total de Leituras</div>
+            <div class="card-value" id="total">—</div>
+            <div class="card-sub">registos recebidos</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Última Leitura</div>
+            <div class="card-value" id="ultima">—</div>
+            <div class="card-sub">% luminosidade</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Média</div>
+            <div class="card-value" id="media">—</div>
+            <div class="card-sub">% luminosidade</div>
+        </div>
+    </div>
+ 
+    <div class="table-header">
+        <div class="table-title">Histórico de Leituras</div>
+        <button class="btn" onclick="carregarDados()">🔄 Atualizar</button>
+    </div>
+ 
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Luminosidade</th>
+                    <th>Estado</th>
+                    <th>Nível</th>
+                </tr>
+            </thead>
+            <tbody id="tabela">
+                <tr><td colspan="4"><div class="empty"><div class="empty-icon">💡</div>Nenhum dado recebido ainda</div></td></tr>
+            </tbody>
+        </table>
+    </div>
+ 
+    <div class="footer" id="lastUpdate"></div>
+ 
+</div>
+ 
+<script>
+    async function carregarDados() {
+        try {
+            const res = await fetch('/sensor/dados');
+            const dados = await res.json();
+            const tabela = document.getElementById('tabela');
+            tabela.innerHTML = '';
+ 
+            if (dados.length === 0) {
+                tabela.innerHTML = '<tr><td colspan="4"><div class="empty"><div class="empty-icon">💡</div>Nenhum dado recebido ainda</div></td></tr>';
+                document.getElementById('total').textContent = '0';
+                document.getElementById('ultima').textContent = '—';
+                document.getElementById('media').textContent = '—';
+                return;
+            }
+ 
+            let soma = 0, ultimo = null;
+ 
+            dados.forEach((item, i) => {
+                const d = typeof item === 'string' ? JSON.parse(item) : item;
+                soma += d.luminosidade;
+                ultimo = d;
+ 
+                const badgeClass = d.estado === 'Escuro' ? 'badge-escuro' :
+                                   d.estado === 'Moderado' ? 'badge-moderado' : 'badge-claro';
+                const emoji = d.estado === 'Escuro' ? '🌑' :
+                              d.estado === 'Moderado' ? '🌤️' : '☀️';
+ 
+                tabela.innerHTML += `
+                    <tr>
+                        <td class="mono">${String(i + 1).padStart(2, '0')}</td>
+                        <td class="mono">${d.luminosidade}%</td>
+                        <td><span class="badge ${badgeClass}">${emoji} ${d.estado}</span></td>
+                        <td>
+                            <div class="bar-bg">
+                                <div class="bar-fill" style="width:${d.luminosidade}%"></div>
+                            </div>
+                        </td>
+                    </tr>`;
+            });
+ 
+            document.getElementById('total').textContent = dados.length;
+            document.getElementById('ultima').textContent = ultimo.luminosidade;
+            document.getElementById('media').textContent = Math.round(soma / dados.length);
+            document.getElementById('lastUpdate').textContent =
+                'Atualizado às ' + new Date().toLocaleTimeString('pt-PT');
+ 
+        } catch (e) {
+            console.error(e);
+        }
+    }
+ 
+    carregarDados();
+    setInterval(carregarDados, 5000);
+</script>
+</body>
+</html>
+ 
